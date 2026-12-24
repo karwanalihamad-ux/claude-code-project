@@ -1,0 +1,61 @@
+<!doctype html><html lang="ckb" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#0A2647;font-family:"Noto Sans Arabic",sans-serif;color:#fff}
+.s{position:absolute;inset:0;padding:70px 56px;display:flex;flex-direction:column;opacity:0;transition:opacity .5s}
+.s.on{opacity:1}
+.n{font:800 30px "Noto Kufi Arabic";color:#0A2647;background:#D4AF37;border-radius:99px;padding:6px 22px;align-self:flex-start}
+h1{font:800 50px/1.45 "Noto Kufi Arabic";margin:28px 0 14px}
+p{font-size:31px;line-height:1.75;margin:0 0 10px;color:#e6eef8}
+b.k{color:#D4AF37}
+.ph{margin:auto auto 0;width:400px;height:640px;border-radius:46px;background:#f1f5f9;border:10px solid #111;position:relative;overflow:hidden;color:#111;direction:rtl}
+.bar{height:70px;background:#fff;border-bottom:2px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 20px "Noto Sans Arabic"}
+.btn{background:#111;color:#fff;border-radius:12px;padding:8px 16px;font:700 20px sans-serif;direction:ltr}
+.hl{animation:pulse 1s infinite;box-shadow:0 0 0 0 rgba(212,175,55,.9)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.9)}100%{box-shadow:0 0 0 22px rgba(212,175,55,0)}}
+.card{position:absolute;inset:auto 14px 14px 14px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 -6px 30px rgba(0,0,0,.2);font-size:20px}
+.in{border:2px solid #ccc;border-radius:12px;padding:12px;direction:ltr;text-align:left;font:500 20px sans-serif;margin:10px 0;color:#333}
+.role{display:flex;gap:8px;direction:ltr}.role span{flex:1;text-align:center;border:2px solid #ccc;border-radius:10px;padding:8px;font:700 18px sans-serif}
+.role .sel{border-color:#D4AF37;background:#fff7db}
+.mail{margin:18px;background:#fff;border-radius:16px;padding:18px;border-inline-start:6px solid #D4AF37;font-size:20px;line-height:1.6}
+.warn{background:rgba(220,38,38,.18);border-inline-start:6px solid #f87171;border-radius:14px;padding:18px 22px;margin-top:10px}
+.foot{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:20px;color:#9fb3c8}
+.dots{position:absolute;top:30px;left:56px;display:flex;gap:8px;direction:ltr}.dots i{width:14px;height:14px;border-radius:50%;background:#33507a}.dots i.on{background:#D4AF37}
+</style></head><body>
+<div class="dots" id="dots"></div>
+
+<section class="s"><span class="n">بۆ ئەندامانی تیم</span><h1>چۆن دەبیتە <b class="k">Editor</b> لە ماڵپەڕی پەیجەکان؟</h1>
+<p>سەرپەرشتیارەکەت بانگهێشتێکی بۆ ئیمەیڵەکەت ناردووە.</p>
+<p>دوای وەرگرتنی، دەتوانیت وێنە دابنێیت، پۆست دەستکاری بکەیت و «بڵاوم کردەوە» دابگریت.</p>
+<div class="foot">وێنەکان نموونەن. شاشەکەی تۆ لەوانەیە کەمێک جیاواز بێت.</div></section>
+
+<section class="s"><span class="n">1</span><h1>ئیمەیڵی بانگهێشتەکە بکەرەوە</h1>
+<p>ئیمەیڵێک لە Claude ـەوە دێت. ئەگەر لە Inbox نەبوو، لە <b class="k">Spam</b> و <b class="k">Promotions</b> بگەڕێ.</p>
+<div class="ph"><div class="bar"><span>Gmail</span><span></span></div><div class="mail"><b>Claude</b><br>بانگهێشت کراویت بۆ «سەرپەرشتیاری پەیجەکان»<div class="btn hl" style="display:inline-block;margin-top:12px">Open</div></div></div></section>
+
+<section class="s"><span class="n">2</span><h1>بە <b class="k">هەمان ئیمەیڵ</b> بچۆ ناو Claude</h1>
+<p>ئەمە گرنگترین هەنگاوە. دەبێت بەو ئیمەیڵە بچیتە ژوورەوە کە بانگهێشتەکەی بۆ هاتووە.</p>
+<p>ئەگەر Gmail ـە، «Continue with Google» هەڵبژێرە و هەمان ئیمەیڵ دیاری بکە.</p>
+<div class="ph" style="height:420px"><div class="bar"><span>Claude</span><span></span></div><div style="padding:24px;display:grid;gap:14px"><div class="btn hl" style="text-align:center;background:#fff;color:#111;border:2px solid #ccc">Continue with Google</div><div class="in">hawkar@gmail.com</div></div></div></section>
+
+<section class="s"><span class="n">3</span><h1>ئەگەر ئەپی Claude لە مۆبایلەکەتە</h1>
+<p>سەیر بکە بزانە بە کام ئیمەیڵ تێیدایت.</p>
+<div class="warn"><p style="margin:0">ئەگەر ئیمەیڵێکی ترە: <b class="k">Log out</b> بکە و بە ئیمەیڵە بانگهێشتکراوەکە بچۆرەوە ژوورەوە. ئەگەر نا، دوگمەکان کار ناکەن.</p></div></section>
+
+<section class="s"><span class="n">4</span><h1>ماڵپەڕەکە بکەرەوە و تاقی بکەرەوە</h1>
+<p>لینکی ماڵپەڕەکە بکەرەوە و پەڕەکە نوێ بکەرەوە (Refresh).</p>
+<p>ئەگەر ئاگاداریی «تەنها دەتوانێت ببینێت» نەما، ئەوە ئامادەیت. «وێنە دابنێ» یان «بڵاوم کردەوە» تاقی بکەرەوە.</p>
+<div class="ph" style="height:440px"><div class="bar"><span>09:30 نرخی دۆلار</span><span></span></div><div style="padding:20px;display:grid;gap:12px"><div class="btn" style="text-align:center;background:#0A2647">بڵاوم کردەوە</div><div class="btn hl" style="text-align:center;background:#fff;color:#111;border:2px dashed #999">وێنە دابنێ</div></div></div></section>
+
+<section class="s"><span class="n">ئەگەر کار نەکرد</span><h1>ئەمانە بپشکنە</h1>
+<p>• ئیمەیڵەکەت نەگەیشتووە؟ Spam و Promotions بپشکنە.</p>
+<p>• بە ئیمەیڵێکی تر چوویتەتە ژوورەوە؟ Log out بکە و بە ئیمەیڵە دروستەکە بچۆرەوە.</p>
+<p>• هێشتا «تەنها دەتوانێت ببینێت» دەردەکەوێت؟ بە سەرپەرشتیارەکەت بڵێ ئیمەیڵەکەت و ڕۆڵی <b class="k">Editor</b> لە Share بپشکنێت.</p></section>
+
+<section class="s" style="justify-content:center;text-align:center"><h1>تەواو</h1><p>ئەم هەنگاوانە تەنها یەک جار پێویستن.</p><p style="margin-top:40px;color:#D4AF37;font-weight:700">سەرپەرشتیاری پەیجەکان</p></section>
+<script>
+const S=[...document.querySelectorAll('.s')],D=document.getElementById('dots');D.innerHTML=S.map(()=>'<i></i>').join('');
+const dur=[6,7,8,7,8,9,4];let i=0;
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));[...D.children].forEach((d,j)=>d.classList.toggle('on',j<=i))}
+window.start=()=>{show();const next=()=>{setTimeout(()=>{i++;if(i<S.length){show();next()}else window.done=true},dur[i]*1000)};next()};
+</script></body></html>
