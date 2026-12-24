@@ -149,6 +149,7 @@ dialog img{width:100%;border-radius:10px;-webkit-touch-callout:default;-webkit-u
 .chk input{width:22px;height:22px;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .row button{flex:1 1 auto}
+.acct{font-size:14px;line-height:1.8;padding:10px 14px;border-radius:12px;margin:8px 0 0;background:var(--card);border-inline-start:4px solid var(--ok)}.acct.bad{border-color:var(--urg)}.acct b{font-weight:700}.acct .em{direction:ltr;unicode-bidi:isolate;font-weight:700}
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 [hidden]{display:none!important}
@@ -174,6 +175,7 @@ dialog img{width:100%;border-radius:10px;-webkit-touch-callout:default;-webkit-u
     <button id="prev">ڕۆژی پێشوو</button><button id="toToday">ئەمڕۆ</button><button id="next">ڕۆژی دواتر</button>
   </div>
   <p class="meta" id="meta">پەیوەندی بە داتابەیسەوە دەکرێت...</p>
+  <div class="acct" id="acct" hidden></div>
   <p class="rowarn" id="roWarn" hidden>ئەم ئەکاونتە تەنها دەتوانێت ببینێت، بۆیە وێنە و «بڵاوم کردەوە» پاشەکەوت نابن. خاوەنی ئەپەکە دەبێت لە «Share» ئیمەیڵەکەت وەک «Editor» زیاد بکات.</p>
   <div class="stg" role="tablist" id="stg"></div>
   <div id="szr" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0"></div>
@@ -305,7 +307,7 @@ const metaEl=$('#meta');
 function showMeta(){
   if(!db){metaEl.textContent=loaded?'داتاکان ناگەن. دڵنیابە کە چوویتەتە ژوورەوە.':'پەیوەندی بە داتابەیسەوە دەکرێت...';return}
   let t='';if(meta?.lastRun){const d=new Date(meta.lastRun);if(!isNaN(d))t=`دوایین پۆستی خۆکار: ${fmtDate(ymd(d),false)}، کاتژمێر ${pad(d.getHours())}:${pad(d.getMinutes())}`}
-  metaEl.textContent=(t||'هێشتا پۆستی خۆکار نەهاتووە.')+(readOnly?' — تەنها بینین.':'');$('#roWarn').hidden=!readOnly;
+  metaEl.textContent=(t||'هێشتا پۆستی خۆکار نەهاتووە.')+(readOnly?' — تەنها بینین.':'');$('#roWarn').hidden=!readOnly||$('#acct').classList.contains('bad');
 }
 (async()=>{
   try{db=await window.claude?.use?.('db')}catch(e){db=null}
@@ -324,6 +326,15 @@ function showMeta(){
   db.collection('reports').onSnapshot(sn=>{reports={};sn.docs.forEach(d=>reports[d.id]=d.data());renderRep()},()=>{});
   db.doc('meta/status').onSnapshot(s=>{meta=s.exists?s.data():null;showMeta()},()=>{});
 })();
+/* account check: which email is signed in, and can it edit */
+(async()=>{let u=null;try{u=await window.claude?.use?.('user')}catch(e){u=null}
+  const el=$('#acct'),put=(bad,parts)=>{el.className='acct'+(bad?' bad':'');el.replaceChildren(...parts.map(([t,c])=>{const x=document.createElement(c==='br'?'br':c?'span':'b');if(c==='em')x.className='em';if(c!=='br')x.textContent=t;return x}));el.hidden=false;showMeta()};
+  if(!u){put(true,[['Claude ئەم ئەکاونتە وەک ئەندامی تیم ناناسێتەوە.'],['','br'],['یەکێک لەمانەیە: یان نەچوویتەتە ناو Claude، یان بە ئیمەیڵێکی تر چوویتەتە ژوورەوە، یان هێشتا لینکی ناو ئیمەیڵی بانگهێشتەکەت نەکردۆتەوە. ئیمەیڵی بانگهێشتەکە (لە Spam و Promotions ـیش بگەڕێ) بکەرەوە، لینکەکەی دابگرە و بە هەمان ئیمەیڵ بچۆ ژوورەوە.','s']]);return}
+  let me=null,w=null;try{me=await u.me()}catch(e){}try{w=await u.can('data.write')}catch(e){}
+  const em=String(me?.email||'');if(w===false&&!readOnly){readOnly=true;showMeta();render()}
+  const who=em?[['چوویتەتە ژوورەوە بە: ','s'],[em,'em']]:[['چوویتەتە ناو Claude.','s']];
+  if(w===false)put(true,[...who,['','br'],['ئەم ئەکاونتە تەنها دەتوانێت ببینێت. ئەگەر بانگهێشتەکە بۆ ئیمەیڵێکی تر هاتووە، Log out بکە و بەو ئیمەیڵە بچۆرەوە ژوورەوە. ئەگەر هەمان ئیمەیڵە، بە سەرپەرشتیار بڵێ لە «Share» ڕۆڵی «Editor» بۆ ئەم ئیمەیڵە دابنێت.','s']]);
+  else put(false,[...who,w?[' — دەتوانیت دەستکاری بکەیت.','s']:['','s']])})();
 let sources=[],reports={};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const dark=(h,f)=>'#'+rgb(h).map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('');
